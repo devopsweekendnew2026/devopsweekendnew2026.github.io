@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12-Weekend DevOps & Cloud Course Tracker</title>
+  <style>
+    :root {
+      --bg: #101820;
+      --card: #b7e22d;
+      --card-dark: #79b616;
+      --accent: #fff700;
+      --text: #1a1a1a;
+      --panel: #141a22;
+      --panel-text: #f5f7fb;
+      --border: #ffffff33;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #0f1520 0%, #171f30 100%);
+      color: #edf2f7;
+    }
+
+    header {
+      padding: 2rem 1.5rem 0.75rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.05em;
+    }
+
+    header p {
+      margin: 0.75rem auto 0;
+      max-width: 720px;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+
+    .timeline {
+      padding: 1rem 1.5rem 2rem;
+      display: grid;
+      gap: 1rem;
+      max-width: 1280px;
+      margin: auto;
+    }
+
+    .phase {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.18);
+    }
+
+    .phase h2 {
+      margin-top: 0;
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    .phase p {
+      margin: 0.5rem 0 1.25rem;
+      color: #cbd5e1;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .week-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 26px;
+      padding: 1.25rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .week-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+    }
+
+    .week-card.completed {
+      opacity: 0.72;
+      background: #8ab91e;
+      border-color: #e7f7a3;
+      text-decoration: line-through;
+    }
+
+    .week-card h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.2rem;
+    }
+
+    .week-card ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: #14210a;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .week-card li {
+      margin-bottom: 0.55rem;
+    }
+
+    .week-card .note {
+      margin-top: 0.9rem;
+      font-size: 0.92rem;
+      color: #0f0f0f;
+      font-weight: 600;
+    }
+
+    .overview {
+      margin: 0 auto 1.5rem;
+      max-width: 1080px;
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+
+    .overview-panel {
+      padding: 1.25rem 1.5rem;
+      border-radius: 24px;
+      background: #101a2a;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .overview-panel strong {
+      color: var(--accent);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 1.25rem 1.5rem 2rem;
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 640px) {
+      .week-card {
+        min-height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>DevOps & Cloud Course Tracker</h1>
+    <p>12-weekend roadmap for a hands-on DevOps and cloud training program. Use this tracker to follow modules, mark completed weekends, and stay aligned on priority topics.</p>
+  </header>
+
+  <section class="timeline">
+    <div class="overview-panel">
+      <strong>Course structure:</strong> 12 weekends split into core DevOps, cloud fundamentals, containers, automation, CI/CD, infrastructure, SRE, and end-of-course leadership review.
+    </div>
+
+    <div class="phase">
+      <h2>Phase 1: Foundations & Core DevOps</h2>
+      <p>Start with Linux, source control, CI pipelines, containers, and orchestration. These first weekends give learners a strong operational base.</p>
+      <div class="week-grid">
+        <article class="week-card" onclick="toggleComplete(this)">
+          <h3>Weekend 1-2</h3>
+          <ul>
+            <li>Linux</li>
+            <li>Shell scripting</li>
+            <li>Networking</li>
+            <li>Cloud basics</li>
+            <li>AI overview</li>
+          </ul>
+        </article>
+
+        <article class="week-card" onclick="toggleComplete(this)">
+          <h3>Weekend 3</h3>
+          <ul>
+            <li>Git & GitHub</li>
+            <li>Plan and code</li>
+            <li>Jira</li>
+          </ul>
+        </article>
+
+        <article class="week-card" onclick="toggleComplete(this)">
+          <h3>Weekend 4</h3>
+          <ul>
+            <li>Pipelines & CI</li>
+            <li>Jenkins, Maven</li>
+            <li>Nexus, Tomcat</li>
+            <li>SonarQube</li>
+          </ul>
+        </article>
+
+        <article class="week-card" onclick="toggleComplete(this)">
+          <h3>Weekend 5</h3>
+          <ul>
+            <li>Containers</li>
+            <li>Docker</li>
+            <li>Docker Swarm</li>
+          </ul>
+        </article>
+
+        <article class="week-card" onclick="toggleComplete(this)">
+          <h3>Weekend 6</h3>
+          <ul>
+            <li>Container orchestration</li>
+            <li>Kubernetes</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <div class="phase">
+      <h2>Phase 2: Automation, Cloud Services & SRE</h2>
+      <p>The remaining weekends focus on infrastructure-as-code, cloud platforms, SRE tooling, and a capstone leadership review.</p>
+      <div class="week-grid">
+        <article class="week-card" onclick="toggleComplete(this)">
+          <h3>Weekend 7</h3>
+          <ul>
+            <li>Ansible</li>
+            <li>Terraform</li>
+            <li>IaC & CAC</li>
+          </ul>
+        </article>
+
+        <article class="week-card" onclick="toggleComplete(this)">
+          <h3>Weekend 8</h3>
+          <ul>
+            <li>CI/CD pipelines</li>
+            <li>Pipeline design</li>
+            <li>Deployment practice</li>
+          </ul>
+        </article>
+
+        <article class="week-card" onclick="toggleComplete(this)">
+          <h3>Weekend 9</h3>
+          <ul>
+            <li>IAAS</li>
+            <li>SAAS</li>
+            <li>PAAS</li>
+            <li>DevOps cloud model</li>
+          </ul>
+        </article>
+
+        <article class="week-card" onclick="toggleComplete(this)">
+          <h3>Weekend 10</h3>
+          <ul>
+            <li>AWS services</li>
+            <li>Azure DevOps</li>
+          </ul>
+        </article>
+
+        <article class="week-card" onclick="toggleComplete(this)">
+          <h3>Weekend 11</h3>
+          <ul>
+            <li>SRE</li>
+            <li>Prometheus</li>
+            <li>Grafana</li>
+            <li>Datadog</li>
+          </ul>
+        </article>
+
+        <article class="week-card" onclick="toggleComplete(this)">
+          <h3>Weekend 12</h3>
+          <ul>
+            <li>You are the lead</li>
+            <li>Review of the course</li>
+            <li>Next steps</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Click a weekend card to mark it complete. Keep this page open during your 12-weekend DevOps bootcamp.
+  </footer>
+
+  <script>
+    function toggleComplete(card) {
+      card.classList.toggle('completed');
+    }
+  </script>
+</body>
+</html>
